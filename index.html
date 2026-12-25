@@ -112,10 +112,56 @@
       background:linear-gradient(135deg,#f8f6ff,#eef5fc);
       border:1px solid #d5cef5;
     }
+    .deploy-card{
+      background:linear-gradient(135deg,#f0f9ff,#f8fafc);
+      border:1px solid #b8d7f0;
+    }
     .kv-section-title{
       font-size:13.5px;font-weight:800;color:var(--navy);
       padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid #e6edf5;
       display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    }
+
+    /* ====== Embedded Vercel Kit Styles ====== */
+    .deploy-note{
+      background:#fff;border:1px solid #c7ddf2;border-left:4px solid var(--blue);
+      border-radius:10px;padding:10px 12px;font-size:12.3px;color:#22384f;line-height:1.5;margin-bottom:12px;
+    }
+    .proxy-status-box{
+      display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12.3px;line-height:1.45;
+      border:1px solid var(--border);background:#fff;color:var(--text);
+    }
+    .proxy-status-box.show{display:block}
+    .proxy-status-box.ok{background:var(--ok-bg);border-color:#a7e3be;color:var(--ok)}
+    .proxy-status-box.warn{background:var(--warn-bg);border-color:#f4d38a;color:var(--warn)}
+    .proxy-status-box.err{background:var(--err-bg);border-color:#f5b4b4;color:var(--err)}
+    .proxy-status-box.info{background:var(--blue-soft);border-color:#b6d5f1;color:var(--navy)}
+    .deploy-tree{
+      background:#f8fbff;border:1px dashed #9ab6d3;border-radius:10px;padding:10px 12px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.8px;
+      color:#123456;margin:10px 0;white-space:pre;overflow-x:auto;line-height:1.45;
+    }
+    .code-details{
+      border:1px solid var(--border-strong);border-radius:10px;background:#fff;margin-top:8px;overflow:hidden;
+    }
+    .code-details summary{
+      cursor:pointer;padding:9px 12px;font-weight:700;font-size:12.3px;color:var(--navy);
+      background:#f4f8fc;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    }
+    .code-details[open] summary{border-bottom:1px solid var(--border)}
+    .code-panel-head{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+      padding:7px 10px;background:#1e293b;color:#cbd5e1;font-size:11.5px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+    }
+    .code-pre{
+      margin:0;padding:12px;background:#0f172a;color:#e2e8f0;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;
+      line-height:1.48;overflow:auto;max-height:290px;white-space:pre;tab-size:2;
+    }
+    .embed-badge{
+      display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+      background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:10.5px;font-weight:800;
     }
 
     /* ====== Aligned Colon Form (.kv-form) ====== */
@@ -508,7 +554,7 @@
       </div>
       <div style="min-width:0">
         <div class="brand-title">RPPM Deep Learning SMP &bull; CP 046</div>
-        <div class="brand-sub">Perangkat Ajar Lengkap, Prota, Promes, Modul &amp; LKPD Bergambar + Gemini AI</div>
+        <div class="brand-sub">Perangkat Ajar Lengkap, Prota, Promes, Modul &amp; LKPD Bergambar + Paket Vercel Tertanam</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -540,7 +586,7 @@
       <div class="nav-group">Output &amp; Bantuan</div>
       <button type="button" class="nav-btn" data-page="preview" onclick="showPage('preview')"><span class="nav-num">10</span>Dokumen &amp; Cetak</button>
       <button type="button" class="nav-btn" data-page="ai" onclick="showPage('ai')"><span class="nav-num">11</span>Asisten Gemini AI</button>
-      <button type="button" class="nav-btn" data-page="data" onclick="showPage('data')"><span class="nav-num">12</span>Data &amp; Cadangan</button>
+      <button type="button" class="nav-btn" data-page="data" onclick="showPage('data')"><span class="nav-num">12</span>Data &amp; Deploy</button>
     </aside>
 
     <!-- ====== MAIN CONTENT ====== -->
@@ -561,9 +607,9 @@
       <section class="page active" id="dash">
         <div class="hero">
           <h1>Generator Perangkat Ajar Deep Learning SMP</h1>
-          <p>Menyusun Identitas, Pembagian Bab &amp; Materi Semester Ganjil/Genap, CP → TP → ATP, Prota &amp; Promes matriks 30 minggu, RPPM Pembelajaran Mendalam (DPL1–DPL8), Modul Ajar mendalam bergambar, LKPD multi-pertemuan bergambar, KKTP, Lembar Observasi, dan Rubrik 4 Tingkat — siap cetak PDF maupun unduh Word (.doc).</p>
+          <p>Menyusun Identitas, Pembagian Bab &amp; Materi Semester Ganjil/Genap, CP → TP → ATP, Prota &amp; Promes matriks 30 minggu, RPPM Pembelajaran Mendalam (DPL1–DPL8), Modul Ajar mendalam bergambar, LKPD multi-pertemuan bergambar, KKTP, Lembar Observasi, dan Rubrik 4 Tingkat — kini dilengkapi paket <code>vercel.json</code> &amp; <code>api/gemini.js</code> tertanam langsung agar mudah di-deploy.</p>
           <div class="inline-row" style="margin-top:14px">
-            <button type="button" class="btn alt" onclick="showPage('ident')">Mulai dari 01. Identitas →</button>
+            <button type="button" class="btn alt" onclick="showPage('ident')">Mulai dari 01. Identitas &amp; Vercel →</button>
             <button type="button" class="btn ai-btn" onclick="showPage('materi')">Ke 02. Materi Pokok &amp; Generate ✨</button>
           </div>
         </div>
@@ -578,7 +624,7 @@
         <div class="card">
           <div class="kv-section-title">Alur Kerja Disarankan</div>
           <div class="steps-grid">
-            <div class="step-box"><b>1. Isi Identitas (Tab 01)</b>Lengkapi sekolah, kepala sekolah, guru, kelas, semester, mata pelajaran, jumlah pertemuan, serta mode koneksi Gemini AI.</div>
+            <div class="step-box"><b>1. Isi Identitas (Tab 01)</b>Lengkapi sekolah, kepala sekolah, guru, kelas, semester, mata pelajaran, mode koneksi Gemini AI, serta cek atau unduh paket Vercel tertanam bila perlu.</div>
             <div class="step-box"><b>2. Materi &amp; Generate (Tab 02)</b>Generate pembagian Bab Semester Ganjil &amp; Genap, pilih Bab/materi, lalu klik <b>Generate Semua dengan Gemini</b>.</div>
             <div class="step-box"><b>3. Tinjau &amp; Cetak (Tab 03–10)</b>Sesuaikan CP/TP/ATP, Prota/Promes 30 minggu, RPPM, Modul, LKPD bergambar, Rubrik 4 Tingkat, lalu cetak PDF atau unduh Word.</div>
           </div>
@@ -602,7 +648,7 @@
       <!-- ====== 01. IDENTITAS ====== -->
       <section class="page" id="ident">
         <h2>01. Identitas Sekolah, Guru &amp; Pengaturan AI</h2>
-        <p class="desc">Menu ini khusus untuk mengisi identitas dokumen dan pengaturan koneksi Gemini AI. Proses pembuatan perangkat ajar dijalankan dari menu <b>02. Materi Pokok</b>.</p>
+        <p class="desc">Menu ini untuk mengisi identitas dokumen, pengaturan koneksi Gemini AI, serta <b>Paket Integrasi Vercel tertanam</b> (`vercel.json` &amp; `api/gemini.js`). Proses pembuatan perangkat ajar dijalankan dari menu <b>02. Materi Pokok</b>.</p>
 
         <div class="card">
           <div class="kv-section-title">Identitas Satuan Pendidikan &amp; Pendidik</div>
@@ -726,9 +772,15 @@
           <div class="kv-form">
             <div class="kv-row kv-center"><label class="kv-label" for="aiMode">Mode Koneksi AI</label><span class="kv-colon">:</span><div class="kv-val">
               <select id="aiMode">
-                <option value="direct">Gemini Langsung (tanpa API Key di lingkungan Preview)</option>
-                <option value="apikey">API Key Pribadi (disarankan untuk pemakaian mandiri)</option>
+                <option value="direct">Gemini Langsung (via proxy Vercel /api/gemini atau Preview)</option>
+                <option value="apikey">API Key Pribadi (langsung dari browser, cukup 1 file index.html)</option>
               </select>
+            </div></div>
+            <div class="kv-row kv-static" id="directModeHintWrap"><span class="kv-label">Status Proxy</span><span class="kv-colon">:</span><div class="kv-val">
+              <div class="inline-row">
+                <button type="button" class="btn sm alt" id="btnCheckProxy" onclick="checkVercelProxyHealth()">🩺 Cek Status Proxy /api/gemini</button>
+                <button type="button" class="btn sm ok" onclick="downloadVercelBundleZip()">📦 Unduh Paket Deploy Vercel (.zip)</button>
+              </div>
             </div></div>
             <div id="apiKeySettingsWrap" style="display:none">
               <div class="kv-form">
@@ -765,9 +817,74 @@
               </div>
             </div>
           </div>
+          <div class="proxy-status-box" id="vercelProxyStatusBox"></div>
           <div class="inline-row" style="margin-top:14px;justify-content:flex-end">
             <button type="button" class="btn" onclick="saveIdentAndGoMateri()">Simpan &amp; Lanjut ke 02. Materi Pokok →</button>
           </div>
+        </div>
+
+        <!-- ====== EMBEDDED VERCEL DEPLOYMENT KIT ====== -->
+        <div class="card deploy-card" id="vercelKitCard">
+          <div class="kv-section-title">
+            <span>Paket Integrasi Vercel Tertanam (<code>vercel.json</code> &amp; <code>api/gemini.js</code>)</span>
+            <span class="embed-badge">✓ Tertanam di HTML</span>
+          </div>
+          <div class="deploy-note">
+            <b>Cara kerja paling mudah:</b> Browser tidak dapat mengeksekusi <code>vercel.json</code> atau fungsi server <code>api/gemini.js</code> secara langsung dari dalam HTML (Vercel wajib membacanya sebagai file terpisah agar <code>GEMINI_API_KEY</code> tetap aman). Karena itu, seluruh isi kedua file tersebut <b>sudah ditanam langsung di dalam file <code>index.html</code> ini</b> sehingga Anda hanya perlu mengelola 1 file saja:
+            <br>&bull; <b>Opsi A (Paling praktis untuk dipakai pribadi):</b> Pakai mode <b>API Key Pribadi</b> di atas — Anda cukup mengunggah 1 file <code>index.html</code> saja tanpa <code>vercel.json</code> dan tanpa <code>api/gemini.js</code>.
+            <br>&bull; <b>Opsi B (Untuk dipakai bersama/publik di Vercel tanpa membagi API Key):</b> Klik tombol <b>Unduh Paket Deploy Vercel (.zip)</b> di bawah, ekstrak, lalu upload seluruh isinya ke GitHub/Vercel.
+          </div>
+
+          <div class="inline-row">
+            <button type="button" class="btn ok" id="btnDownloadVercelZip" onclick="downloadVercelBundleZip()">📦 Unduh Paket Deploy Vercel (.zip)</button>
+            <button type="button" class="btn alt sm" onclick="downloadEmbeddedFile('tpl-vercel-json','vercel.json','application/json')">⬇ vercel.json</button>
+            <button type="button" class="btn alt sm" onclick="downloadEmbeddedFile('tpl-api-gemini','gemini.js','application/javascript')">⬇ gemini.js (masuk folder api/)</button>
+            <button type="button" class="btn alt sm" onclick="downloadCurrentIndexHtml()">⬇ index.html</button>
+            <button type="button" class="btn alt sm" onclick="downloadEmbeddedFile('tpl-readme-txt','README.txt','text/plain')">⬇ README.txt</button>
+          </div>
+
+          <div class="deploy-tree">Isi otomatis file ZIP (struktur sudah siap deploy, tanpa folder bersarang ganda):
+├── index.html       ← Aplikasi RPPM lengkap (berisi kode tertanam)
+├── vercel.json      ← Konfigurasi durasi 60 detik &amp; header keamanan /api/*
+├── README.txt       ← Panduan singkat upload &amp; setup GEMINI_API_KEY
+└── api/
+    └── gemini.js    ← Proxy aman ke Google Gemini API (wajib di dalam folder api/)</div>
+
+          <details class="code-details">
+            <summary><span>📄 Lihat / Salin Kode Tertanam: <code>vercel.json</code></span><span class="muted">Klik untuk buka</span></summary>
+            <div class="code-panel-head">
+              <span>vercel.json (tanpa BOM UTF-8)</span>
+              <div class="inline-row" style="gap:5px">
+                <button type="button" class="btn sm alt" onclick="copyEmbeddedTemplate('tpl-vercel-json','vercel.json')">📋 Salin</button>
+                <button type="button" class="btn sm ok" onclick="downloadEmbeddedFile('tpl-vercel-json','vercel.json','application/json')">⬇ Unduh</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="embeddedVercelJsonPre"></pre>
+          </details>
+
+          <details class="code-details">
+            <summary><span>⚡ Lihat / Salin Kode Tertanam: <code>api/gemini.js</code></span><span class="muted">Klik untuk buka</span></summary>
+            <div class="code-panel-head">
+              <span>api/gemini.js (Vercel Serverless Function)</span>
+              <div class="inline-row" style="gap:5px">
+                <button type="button" class="btn sm alt" onclick="copyEmbeddedTemplate('tpl-api-gemini','api/gemini.js')">📋 Salin</button>
+                <button type="button" class="btn sm ok" onclick="downloadEmbeddedFile('tpl-api-gemini','gemini.js','application/javascript')">⬇ Unduh</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="embeddedApiGeminiPre"></pre>
+          </details>
+
+          <details class="code-details">
+            <summary><span>📘 Panduan Singkat 4 Langkah Upload ke GitHub &amp; Vercel</span><span class="muted">Klik untuk buka</span></summary>
+            <div class="code-panel-head">
+              <span>README.txt</span>
+              <div class="inline-row" style="gap:5px">
+                <button type="button" class="btn sm alt" onclick="copyEmbeddedTemplate('tpl-readme-txt','README.txt')">📋 Salin</button>
+                <button type="button" class="btn sm ok" onclick="downloadEmbeddedFile('tpl-readme-txt','README.txt','text/plain')">⬇ Unduh</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="embeddedReadmePre"></pre>
+          </details>
         </div>
       </section>
 
@@ -1305,10 +1422,10 @@
         </div>
       </section>
 
-      <!-- ====== 12. DATA & CADANGAN ====== -->
+      <!-- ====== 12. DATA, CADANGAN & DEPLOY ====== -->
       <section class="page" id="data">
-        <h2>12. Data, Penyimpanan Lokal &amp; Cadangan JSON</h2>
-        <p class="desc">Seluruh isian, daftar materi, draf RPPM per Bab, Prota/Promes, dan gambar terkompresi disimpan otomatis di browser ini. Anda dapat mengunduh cadangan JSON kapan saja (API Key pribadi tidak ikut diekspor).</p>
+        <h2>12. Data, Cadangan JSON &amp; Paket Deploy Vercel</h2>
+        <p class="desc">Seluruh isian, daftar materi, draf RPPM per Bab, Prota/Promes, dan gambar terkompresi disimpan otomatis di browser ini. Anda juga dapat langsung mengunduh paket siap deploy Vercel yang sudah tertanam di dalam <code>index.html</code>.</p>
 
         <div class="card">
           <div class="kv-section-title">Status Penyimpanan Lokal</div>
@@ -1324,6 +1441,18 @@
             <button type="button" class="btn" onclick="exportJSON()">⬇ Unduh Cadangan JSON</button>
             <label class="btn alt" style="margin:0;cursor:pointer">⬆ Pulihkan dari JSON<input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)"></label>
             <button type="button" class="btn danger" onclick="confirmClearAll()">🗑 Hapus &amp; Reset Semua Data</button>
+          </div>
+        </div>
+
+        <div class="card deploy-card">
+          <div class="kv-section-title">
+            <span>Deploy Cepat ke Vercel (Dari 1 File HTML Ini)</span>
+            <span class="embed-badge">vercel.json + api/gemini.js Tertanam</span>
+          </div>
+          <p class="muted" style="margin-bottom:10px">Unduh paket <code>rppm-smp-vercel.zip</code> yang otomatis menyusun <code>index.html</code>, <code>vercel.json</code>, <code>api/gemini.js</code>, dan <code>README.txt</code> sesuai standar Vercel tanpa repot membuat folder manual.</p>
+          <div class="inline-row">
+            <button type="button" class="btn ok" onclick="downloadVercelBundleZip()">📦 Unduh Paket Deploy Vercel (.zip)</button>
+            <button type="button" class="btn alt sm" onclick="jumpToVercelKit()">Lihat Kode &amp; Cek Proxy →</button>
           </div>
         </div>
       </section>
@@ -1358,10 +1487,283 @@
   <!-- ====== TOAST CONTAINER ====== -->
   <div class="toast-box noprint" id="toastBox"></div>
 
+  <!-- =================================================================
+       EMBEDDED VERCEL DEPLOYMENT TEMPLATES (TERTANAM LANGSUNG DI HTML)
+       Tidak dieksekusi oleh browser; dipakai untuk ekspor 1-klik (.zip
+       atau file terpisah) serta pratinjau/salin kode langsung dari UI.
+  ================================================================== -->
+  <script type="text/plain" id="tpl-vercel-json">
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/gemini.js": {
+      "maxDuration": 60
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script type="text/plain" id="tpl-api-gemini">
+/**
+ * Vercel Serverless Function: /api/gemini
+ * Lokasi file wajib: api/gemini.js (huruf kecil semua, di dalam folder "api").
+ *
+ * Fungsi ini bertindak sebagai proxy aman antara aplikasi index.html di browser
+ * dan Google Gemini REST API, sehingga mode "Gemini Langsung" berjalan lancar
+ * di Vercel tanpa mengekspos API Key ke publik.
+ *
+ * Pengaturan wajib di Dashboard Vercel:
+ * 1. Buka Settings -> Environment Variables
+ * 2. Tambahkan Key: GEMINI_API_KEY (isi API Key dari Google AI Studio)
+ * 3. Centang Production & Preview -> Save
+ * 4. Lakukan Redeploy satu kali agar variabel terbaca.
+ */
+
+const ALLOWED_MODELS = new Set([
+  'gemini-3-flash-preview',
+  'gemini-2.5-flash',
+  'gemini-2.5-pro',
+  'gemini-3.1-flash-image',
+  'gemini-3.1-flash-lite-image'
+]);
+
+const UPSTREAM_TIMEOUT_MS = 55000;
+
+function isAllowedOrigin(req) {
+  const origin = req.headers?.origin;
+  if (!origin) return true;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const rawHost = String(req.headers?.['x-forwarded-host'] || req.headers?.host || '')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    if (!rawHost) return true;
+    return originHost === rawHost;
+  } catch (err) {
+    return false;
+  }
+}
+
+function getRequestedModel(req) {
+  let model = req.query?.model;
+  if (!model && req.url) {
+    try {
+      const parsedUrl = new URL(req.url, 'http://localhost');
+      model = parsedUrl.searchParams.get('model');
+    } catch (err) {
+      model = '';
+    }
+  }
+  return String(model || 'gemini-3-flash-preview')
+    .trim()
+    .replace(/^models\//i, '');
+}
+
+function readRawStream(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on('data', chunk => chunks.push(chunk));
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+async function parseRequestBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (Buffer.isBuffer(req.body)) {
+      try {
+        return JSON.parse(req.body.toString('utf8'));
+      } catch (err) {
+        return null;
+      }
+    }
+    if (typeof req.body === 'object') return req.body;
+    if (typeof req.body === 'string') {
+      try {
+        return JSON.parse(req.body);
+      } catch (err) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  try {
+    const raw = await readRawStream(req);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Allow', 'GET, POST, OPTIONS');
+    return res.status(204).end();
+  }
+
+  const apiKey = String(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
+
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      status: 'ok',
+      endpoint: '/api/gemini',
+      apiKeyConfigured: Boolean(apiKey),
+      allowedModels: Array.from(ALLOWED_MODELS),
+      message: apiKey
+        ? 'Proxy Gemini aktif dan GEMINI_API_KEY terdeteksi.'
+        : 'Proxy Gemini aktif, tetapi GEMINI_API_KEY belum diatur di Environment Variables Vercel.'
+    });
+  }
+
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST, OPTIONS');
+    return res.status(405).json({
+      error: { message: 'Metode tidak diizinkan. Gunakan POST untuk memanggil Gemini AI.' }
+    });
+  }
+
+  if (!isAllowedOrigin(req)) {
+    return res.status(403).json({
+      error: { message: 'Akses ditolak: permintaan bukan berasal dari domain aplikasi.' }
+    });
+  }
+
+  if (!apiKey) {
+    return res.status(500).json({
+      error: {
+        message: 'GEMINI_API_KEY belum diatur di Settings -> Environment Variables pada dashboard Vercel Anda. Setelah menambahkan, lakukan Redeploy.'
+      }
+    });
+  }
+
+  const requestedModel = getRequestedModel(req);
+  if (!ALLOWED_MODELS.has(requestedModel)) {
+    return res.status(400).json({
+      error: { message: `Model "${requestedModel}" tidak diizinkan oleh proxy server.` }
+    });
+  }
+
+  const payload = await parseRequestBody(req);
+  if (!payload || !Array.isArray(payload.contents) || payload.contents.length === 0) {
+    return res.status(400).json({
+      error: { message: 'Payload tidak valid: field "contents" wajib berupa array yang tidak kosong.' }
+    });
+  }
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(requestedModel)}:generateContent`;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+
+  try {
+    const upstream = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+
+    const rawText = await upstream.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch (parseErr) {
+      data = {
+        error: {
+          message: rawText || `Respons server Gemini tidak valid (HTTP ${upstream.status}).`
+        }
+      };
+    }
+
+    return res.status(upstream.status).json(data);
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      return res.status(504).json({
+        error: {
+          message: 'Permintaan ke Gemini AI melebihi batas waktu server (55 detik). Silakan coba lagi atau kurangi jumlah pertemuan/gambar dalam sekali generate.'
+        }
+      });
+    }
+    return res.status(502).json({
+      error: {
+        message: `Gagal menghubungi Gemini API dari server Vercel: ${err.message || 'Kesalahan jaringan'}`
+      }
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
+  </script>
+
+  <script type="text/plain" id="tpl-readme-txt">
+================================================================
+PANDUAN DEPLOY VERCEL: RPPM DEEP LEARNING SMP | CP 046 + GEMINI
+================================================================
+
+1. ISI PAKET ZIP INI (STRUKTUR SUDAH BENAR)
+----------------------------------------------------------------
+- index.html        (Aplikasi utama; sudah berisi template tertanam)
+- vercel.json       (Konfigurasi fungsi Vercel - huruf "j", tanpa BOM)
+- README.txt        (Panduan ini)
+- api/gemini.js     (Proxy aman ke Google Gemini REST API)
+
+2. LANGKAH DEPLOY KE GITHUB & VERCEL (4 LANGKAH)
+----------------------------------------------------------------
+Langkah 1: Ekstrak file ZIP ini ke satu folder di komputer Anda.
+Langkah 2: Upload SEMUA ISI folder hasil ekstrak (index.html,
+           vercel.json, README.txt, dan folder api/) langsung ke
+           halaman utama repositori GitHub Anda (jangan sampai
+           terbungkus subfolder lagi).
+Langkah 3: Buka vercel.com -> Add New -> Project -> pilih repo
+           GitHub tersebut -> Framework Preset: Other -> Deploy.
+Langkah 4: Buka Settings -> Environment Variables di proyek Vercel:
+           - Key   : GEMINI_API_KEY
+           - Value : (API Key dari Google AI Studio)
+           - Centang: Production dan Preview -> Save.
+           - Buka tab Deployments -> klik (...) -> Redeploy sekali.
+
+3. CARA CEK STATUS PROXY
+----------------------------------------------------------------
+Kunjungi: https://NAMA-PROYEK-ANDA.vercel.app/api/gemini
+atau klik tombol "Cek Status Proxy /api/gemini" di menu 01 aplikasi.
+Hasil berhasil:
+- "status": "ok"
+- "apiKeyConfigured": true
+
+4. CATATAN JIKA HANYA INGIN UPLOAD 1 FILE (index.html)
+----------------------------------------------------------------
+Anda tetap bisa menjalankan aplikasi dengan hanya 1 file index.html:
+buka menu "01. Identitas & AI" -> ubah Mode Koneksi AI menjadi
+"API Key Pribadi" -> masukkan API Key Gemini pribadi Anda.
+  </script>
+
 <script>
 /* =====================================================================
    RPPM Deep Learning SMP | CP 046 + Gemini AI
-   Single-file complete application (no external data/image dependencies)
+   Single-file complete application + embedded Vercel deployment kit
 ===================================================================== */
 
 const STORAGE_KEY = 'rppm_dl_smp_v5_data';
@@ -1370,6 +1772,8 @@ const GEMINI_CFG_KEY = 'rppm_dl_smp_v5_gemini_cfg';
 const GEMINI_MODEL = 'gemini-3-flash-preview';
 const IMAGE_MODEL_PRIMARY = 'gemini-3.1-flash-image';
 const IMAGE_MODEL_FALLBACK = 'gemini-3.1-flash-lite-image';
+
+let pristineIndexHtml = '';
 
 const DIMENSION_META = [
   { code: 'DPL1', name: 'Keimanan dan Ketakwaan terhadap Tuhan YME' },
@@ -1508,6 +1912,259 @@ const raw = id => ($(id)?.value ?? '').toString().trim();
 const v = id => raw(id) || 'Belum diisi.';
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const uid = (p='id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,7)}`;
+
+/* ====== Embedded Vercel Kit Helpers (Pure JS, Zero Dependencies) ====== */
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32Bytes(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildZipBlob(entries) {
+  const enc = new TextEncoder();
+  const now = new Date();
+  const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((Math.floor(now.getSeconds() / 2)) & 0x1F);
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+  const fileParts = [];
+  const cdParts = [];
+  let offset = 0;
+  let cdSize = 0;
+
+  entries.forEach(entry => {
+    const nameBytes = enc.encode(entry.name);
+    const dataBytes = entry.content instanceof Uint8Array ? entry.content : enc.encode(String(entry.content ?? ''));
+    const crc = crc32Bytes(dataBytes);
+
+    const lh = new Uint8Array(30);
+    const ldv = new DataView(lh.buffer);
+    ldv.setUint32(0, 0x04034b50, true);
+    ldv.setUint16(4, 20, true);
+    ldv.setUint16(6, 0x0800, true); // UTF-8 filename
+    ldv.setUint16(8, 0, true);      // STORE (tanpa kompresi, aman & universal)
+    ldv.setUint16(10, dosTime, true);
+    ldv.setUint16(12, dosDate, true);
+    ldv.setUint32(14, crc, true);
+    ldv.setUint32(18, dataBytes.length, true);
+    ldv.setUint32(22, dataBytes.length, true);
+    ldv.setUint16(26, nameBytes.length, true);
+    ldv.setUint16(28, 0, true);
+    fileParts.push(lh, nameBytes, dataBytes);
+
+    const cd = new Uint8Array(46);
+    const cdv = new DataView(cd.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0x0800, true);
+    cdv.setUint16(10, 0, true);
+    cdv.setUint16(12, dosTime, true);
+    cdv.setUint16(14, dosDate, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, dataBytes.length, true);
+    cdv.setUint32(24, dataBytes.length, true);
+    cdv.setUint16(28, nameBytes.length, true);
+    cdv.setUint16(30, 0, true);
+    cdv.setUint16(32, 0, true);
+    cdv.setUint16(34, 0, true);
+    cdv.setUint16(36, 0, true);
+    cdv.setUint32(38, 0, true);
+    cdv.setUint32(42, offset, true);
+    cdParts.push(cd, nameBytes);
+
+    offset += 30 + nameBytes.length + dataBytes.length;
+    cdSize += 46 + nameBytes.length;
+  });
+
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(4, 0, true);
+  edv.setUint16(6, 0, true);
+  edv.setUint16(8, entries.length, true);
+  edv.setUint16(10, entries.length, true);
+  edv.setUint32(12, cdSize, true);
+  edv.setUint32(16, offset, true);
+  edv.setUint16(20, 0, true);
+
+  return new Blob([...fileParts, ...cdParts, eocd], { type: 'application/zip' });
+}
+
+function getEmbeddedTemplate(id) {
+  const el = $(id);
+  if (!el) return '';
+  return el.textContent.replace(/^\r?\n/, '').trimEnd() + '\n';
+}
+
+function renderEmbeddedCodePreviews() {
+  if ($('embeddedVercelJsonPre')) $('embeddedVercelJsonPre').textContent = getEmbeddedTemplate('tpl-vercel-json');
+  if ($('embeddedApiGeminiPre')) $('embeddedApiGeminiPre').textContent = getEmbeddedTemplate('tpl-api-gemini');
+  if ($('embeddedReadmePre')) $('embeddedReadmePre').textContent = getEmbeddedTemplate('tpl-readme-txt');
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+
+function downloadEmbeddedFile(tplId, filename, mimeType = 'text/plain') {
+  const content = getEmbeddedTemplate(tplId);
+  if (!content.trim()) { showToast('Template tertanam tidak ditemukan.', 'err'); return; }
+  triggerBlobDownload(new Blob([content], { type: `${mimeType};charset=utf-8` }), filename);
+  showToast(`File ${filename} berhasil diunduh (UTF-8 tanpa BOM)!`, 'ok');
+}
+
+async function copyEmbeddedTemplate(tplId, label) {
+  const content = getEmbeddedTemplate(tplId);
+  if (!content.trim()) { showToast('Template kosong.', 'warn'); return; }
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(content);
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) ok = copyTextFallback(content);
+  showToast(ok ? `Kode ${label} disalin ke clipboard!` : 'Gagal menyalin kode.', ok ? 'ok' : 'err');
+}
+
+async function getCleanIndexHtmlForExport() {
+  try {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      const res = await fetch(window.location.href, { cache: 'no-store' });
+      if (res.ok) {
+        const txt = await res.text();
+        if (txt.includes('tpl-api-gemini') && txt.includes('tpl-vercel-json') && txt.toLowerCase().includes('<!doctype html>')) {
+          return txt;
+        }
+      }
+    }
+  } catch (e) {}
+  return pristineIndexHtml || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+}
+
+async function downloadCurrentIndexHtml() {
+  const html = await getCleanIndexHtmlForExport();
+  triggerBlobDownload(new Blob([html], { type: 'text/html;charset=utf-8' }), 'index.html');
+  showToast('File index.html berhasil diunduh!', 'ok');
+}
+
+async function downloadVercelBundleZip() {
+  const btn = $('btnDownloadVercelZip');
+  if (btn) btn.disabled = true;
+  try {
+    const html = await getCleanIndexHtmlForExport();
+    const vercelJson = getEmbeddedTemplate('tpl-vercel-json');
+    const apiGemini = getEmbeddedTemplate('tpl-api-gemini');
+    const readmeTxt = getEmbeddedTemplate('tpl-readme-txt');
+    const zipBlob = buildZipBlob([
+      { name: 'index.html', content: html },
+      { name: 'vercel.json', content: vercelJson },
+      { name: 'api/gemini.js', content: apiGemini },
+      { name: 'README.txt', content: readmeTxt }
+    ]);
+    triggerBlobDownload(zipBlob, 'rppm-smp-vercel.zip');
+    showToast('Paket rppm-smp-vercel.zip siap upload ke GitHub/Vercel!', 'ok');
+  } catch (e) {
+    showToast('Gagal membuat ZIP: ' + e.message, 'err');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function setProxyStatusBox(html, type = 'info') {
+  const box = $('vercelProxyStatusBox');
+  if (!box) return;
+  box.className = `proxy-status-box show ${type}`;
+  box.innerHTML = html;
+}
+
+async function checkVercelProxyHealth() {
+  const btn = $('btnCheckProxy');
+  if (btn) btn.disabled = true;
+  setProxyStatusBox('⏳ Memeriksa ketersediaan endpoint <code>/api/gemini</code>...', 'info');
+
+  if (!shouldUseVercelProxy()) {
+    setProxyStatusBox(
+      `<b>Info Lingkungan:</b> Aplikasi sedang dibuka di luar domain server Vercel (<code>${esc(window.location.protocol + '//' + (window.location.host || 'file-lokal'))}</code>), sehingga proxy <code>/api/gemini</code> tidak aktif di sini.<br>` +
+      `&bull; Untuk memakai langsung di sini, ubah <i>Mode Koneksi AI</i> menjadi <b>API Key Pribadi</b>.<br>` +
+      `&bull; Untuk men-deploy ke Vercel, klik <b>Unduh Paket Deploy Vercel (.zip)</b>.`,
+      'info'
+    );
+    if (btn) btn.disabled = false;
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/gemini', { method: 'GET', cache: 'no-store' });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+
+    if (res.ok && data && data.status === 'ok') {
+      if (data.apiKeyConfigured) {
+        setProxyStatusBox(
+          `<b>✓ Proxy Vercel Aktif &amp; Siap!</b> Endpoint <code>/api/gemini</code> merespons normal dan <code>GEMINI_API_KEY</code> sudah terdeteksi. Mode <b>Gemini Langsung</b> siap digunakan.`,
+          'ok'
+        );
+      } else {
+        setProxyStatusBox(
+          `<b>⚠ Proxy Aktif, Tetapi API Key Belum Diatur.</b> File <code>api/gemini.js</code> sudah terbaca oleh Vercel, namun <code>GEMINI_API_KEY</code> belum diisi.<br>` +
+          `Buka Dashboard Vercel → <b>Settings → Environment Variables</b> → tambah <code>GEMINI_API_KEY</code> (centang Production &amp; Preview) → lakukan <b>Redeploy</b> satu kali.`,
+          'warn'
+        );
+      }
+    } else if (res.status === 404) {
+      setProxyStatusBox(
+        `<b>✕ HTTP 404: <code>/api/gemini</code> Tidak Ditemukan di Vercel.</b><br>` +
+        `Kemungkinan besar hanya <code>index.html</code> yang ter-deploy atau folder <code>api/</code> tidak berada di root proyek.<br>` +
+        `<b>Solusi tercepat:</b> Klik <b>Unduh Paket Deploy Vercel (.zip)</b> di bawah, ekstrak, lalu upload seluruh isinya (<code>index.html</code>, <code>vercel.json</code>, dan <code>api/gemini.js</code>) ke GitHub/Vercel — atau gunakan mode <b>API Key Pribadi</b>.`,
+        'err'
+      );
+    } else {
+      setProxyStatusBox(
+        `<b>⚠ Respons Tidak Terduga (HTTP ${res.status}):</b> ${esc(data?.error?.message || text.slice(0, 180) || 'Tidak ada pesan detail.')}`,
+        'warn'
+      );
+    }
+  } catch (e) {
+    setProxyStatusBox(`<b>✕ Gagal memeriksa proxy:</b> ${esc(e.message)}`, 'err');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function jumpToVercelKit() {
+  showPage('ident');
+  setTimeout(() => {
+    const el = $('vercelKitCard');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+function formatGeminiHttpError(res, json, apiUrl = '') {
+  const serverMsg = json?.error?.message || '';
+  if (res.status === 404 && String(apiUrl).startsWith('/api/gemini') && !serverMsg) {
+    return 'HTTP 404: Proxy /api/gemini belum ditemukan di Vercel. Buka menu 01. Identitas & AI untuk mengunduh Paket Deploy Vercel (.zip) atau beralih ke mode "API Key Pribadi".';
+  }
+  return serverMsg || `HTTP ${res.status}`;
+}
 
 function stripDraftLabel(str) {
   return String(str ?? '')
@@ -1860,7 +2517,7 @@ function getGeminiEndpointConfig(overrideModel = '') {
   const model = overrideModel || getSelectedModel();
   if (geminiCfg.mode === 'apikey') {
     const key = raw('geminiApiKey') || geminiCfg.apiKey;
-    if (!key) throw new Error('Mode API Key Pribadi aktif, tetapi API Key belum diisi di menu 01. Identitas.');
+    if (!key) throw new Error('Mode API Key Pribadi aktif, tetapi API Key belum diisi di menu 01. Identitas & AI.');
     return { model, apiKey: key, apiUrl: `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}` };
   }
   if (shouldUseVercelProxy()) {
@@ -1896,6 +2553,7 @@ async function fetchWithBackoff(url, options, maxRetries = 4) {
 
 function syncCustomModelUI() {
   if ($('apiKeySettingsWrap')) $('apiKeySettingsWrap').style.display = geminiCfg.mode === 'apikey' ? 'block' : 'none';
+  if ($('directModeHintWrap')) $('directModeHintWrap').style.display = geminiCfg.mode === 'direct' ? 'grid' : 'none';
   if ($('geminiCustomModelWrap')) $('geminiCustomModelWrap').style.display = ($('geminiModel')?.value === 'custom') ? 'grid' : 'none';
   updateAiStatusBadge();
 }
@@ -1984,7 +2642,7 @@ async function testGeminiConnection() {
       body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Balas singkat: OK' }] }] })
     }, 1);
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, ep.apiUrl));
     showBanner(`Koneksi Gemini (${ep.model}) berhasil!`, 'ok', false);
     showToast('Koneksi Gemini berhasil!', 'ok');
   } catch (e) {
@@ -2900,7 +3558,7 @@ async function generateSingleImageWithGemini(promptText, signal) {
         })
       }, 2);
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+      if (!res.ok) throw new Error(formatGeminiHttpError(res, json, ep.apiUrl));
       const part = json?.candidates?.[0]?.content?.parts?.find(p => p.inlineData && p.inlineData.data);
       if (part) {
         return `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
@@ -3430,7 +4088,7 @@ async function generateMateriListWithGemini() {
     });
     if (runId !== genRunId) return;
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, endpoint.apiUrl));
     const parsed = parseGeminiJSON((json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
     let existing = getMateriList();
     if (replaceOld) {
@@ -3519,7 +4177,7 @@ ATURAN WAJIB:
     });
     if (runId !== genRunId) return;
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, endpoint.apiUrl));
     const parsed = parseGeminiJSON((json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
     applyGeneratedPlan(parsed, keepCp);
 
@@ -3606,7 +4264,7 @@ ${raw('tp') || '-'}
     });
     if (runId !== genRunId) return;
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, endpoint.apiUrl));
     const parsed = parseGeminiJSON((json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
     ['modulOverview','content','glossary','lessonFlow','workedExamples','misconceptions','enrichmentRemedial','references'].forEach(k => {
       if (parsed[k] && $(k)) $(k).value = stripDraftLabel(parsed[k]);
@@ -3676,7 +4334,7 @@ async function generateLkpdOnlyWithGemini() {
     });
     if (runId !== genRunId) return;
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, endpoint.apiUrl));
     const parsed = parseGeminiJSON((json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
     meetingLkpds = (parsed.meetingLkpds || []).slice(0, mc).map((lk, i) => ({
       title: stripDraftLabel(lk.title || `LKPD Pertemuan ${i + 1}`),
@@ -3762,7 +4420,7 @@ async function generateProtaPromesWithGemini() {
     });
     if (runId !== genRunId) return;
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, endpoint.apiUrl));
     const parsed = parseGeminiJSON((json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
     if (parsed.cpFase && $('protaCpFase')) $('protaCpFase').value = stripDraftLabel(parsed.cpFase);
     if (Array.isArray(parsed.elemen) && parsed.elemen.length) protaElemen = parsed.elemen;
@@ -4490,15 +5148,10 @@ async function downloadWordDoc() {
     `.cover-box{border:3pt double #123456;padding:18pt;text-align:center}` +
     `.mk-jp{background:#dbeafe}.mk-chk{background:#dcfce7}.mk-sts{background:#fef3c7}.mk-sas{background:#fee2e2}.mk-lib{background:#e2e8f0}` +
     `</style></head><body>${content}</body></html>`;
-  const blob = new Blob(['\ufeff' + wordHtml], { type: 'application/msword' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${currentDocType.replace(/\s+/g,'_')}_${(raw('subject')||'SMP').replace(/\s+/g,'_')}_K${raw('grade')}.doc`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  triggerBlobDownload(
+    new Blob(['\ufeff' + wordHtml], { type: 'application/msword' }),
+    `${currentDocType.replace(/\s+/g,'_')}_${(raw('subject')||'SMP').replace(/\s+/g,'_')}_K${raw('grade')}.doc`
+  );
   showToast('Dokumen Word (.doc) berhasil diunduh!', 'ok');
 }
 
@@ -4587,7 +5240,7 @@ async function sendAiChat() {
       })
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+    if (!res.ok) throw new Error(formatGeminiHttpError(res, json, ep.apiUrl));
     const ans = stripDraftLabel((json?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''));
     aiChatHistory.push({ role: 'ai', text: ans || 'Tidak ada respons teks.' });
   } catch (e) {
@@ -4702,15 +5355,10 @@ function updateStorageStats() {
 
 function exportJSON() {
   const data = { ...buildSavePayload(), materiBank: getMateriList(), exportedAt: new Date().toISOString() };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Cadangan_RPPM_${(raw('subject')||'SMP').replace(/\s+/g,'_')}_K${raw('grade')}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  triggerBlobDownload(
+    new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+    `Cadangan_RPPM_${(raw('subject')||'SMP').replace(/\s+/g,'_')}_K${raw('grade')}.json`
+  );
   showToast('Cadangan JSON berhasil diunduh (tanpa API Key).', 'ok');
 }
 
@@ -4856,6 +5504,9 @@ function bindEvents() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  // Tangkap kondisi HTML awal yang bersih sebelum UI merender data dinamis
+  try { pristineIndexHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; } catch (e) {}
+  renderEmbeddedCodePreviews();
   populatePedagogyDropdown();
   renderDplCheckboxesUI();
   loadGeminiConfig();
